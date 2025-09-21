@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+/* Neon text */
+.neon-text {
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+/* Neon button */
+.neon-button {
+  @apply px-6 py-3 border-2 rounded-lg uppercase font-bold transition;
+  color: #00ffff;
+  border-color: #00ffff;
+  text-shadow: 0 0 5px #00ffff;
+  box-shadow: 0 0 10px #00ffff, inset 0 0 20px #00ffff;
+}
+.neon-button:hover {
+  background-color: #00ffff;
+  color: black;
+  box-shadow: 0 0 20px #00ffff, inset 0 0 40px #00ffff;
+}
+
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

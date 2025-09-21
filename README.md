@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dark Neon Electron
 
-## Getting Started
+A **Next.js + Electron** desktop app with a neon dark UI.  
+Runs as both a static web app (GitHub Pages) and a native desktop application (Windows, macOS, Linux).  
 
-First, run the development server:
+---
+
+## 🚀 Features
+- Built with **Next.js 15** and **TailwindCSS**  
+- Packaged with **Electron** for desktop use  
+- Works offline in production build (loads static files from `out/`)  
+- Menu with **About** dialog  
+- IPC example: save and load notes from the local filesystem  
+- Deployable to **GitHub Pages**: [Demo Link](https://antot-12.github.io/Electron-test-/)
+
+---
+
+## 📦 Installation
+
+Clone the repository:
+```bash
+git clone https://github.com/Antot-12/Electron-test-.git
+cd Electron-test-
+npm install
+````
+
+---
+
+## 🖥️ Development
+
+Run Next.js + Electron together:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* Starts Next.js dev server at `http://localhost:3000`
+* Opens Electron window loading that server
+* Supports hot reload for React components
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔨 Production Build
 
-## Learn More
+Build static files:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run Electron in production mode:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+```
 
-## Deploy on Vercel
+Electron will load `out/index.html` directly (works offline).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📦 Packaging
+
+Create installers (`.exe`, `.dmg`, `.AppImage`):
+
+```bash
+npm run dist
+```
+
+Installers will be available in the `release/` folder.
+
+---
+
+## 🌐 Deploy to GitHub Pages
+
+Build and deploy static site:
+
+```bash
+npx gh-pages -d out
+```
+
+Live site: [https://antot-12.github.io/Electron-test-/](https://antot-12.github.io/Electron-test-/)
+
+---
+
+## 📂 Project Structure
+
+```
+dark-neon-electron/
+ ├─ app/              # Next.js frontend (React + TailwindCSS)
+ ├─ out/              # Static export (generated after build)
+ ├─ release/          # Electron installers (generated after dist)
+ ├─ electron.js       # Main Electron process
+ ├─ preload.js        # IPC bridge between Electron and React
+ ├─ package.json      # Scripts and dependencies
+ └─ next.config.js    # Next.js config (static export + GitHub Pages setup)
+```
+
+---
+
+## ⚡ Scripts Overview
+
+| Command               | Description                                |
+| --------------------- | ------------------------------------------ |
+| `npm run dev`         | Run Next.js + Electron in development mode |
+| `npm run build`       | Build Next.js static export (`out/`)       |
+| `npm start`           | Run Electron in production mode            |
+| `npm run dist`        | Package Electron app into installers       |
+| `npx gh-pages -d out` | Deploy static site to GitHub Pages         |
+
+---
